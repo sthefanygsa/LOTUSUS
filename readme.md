@@ -8,12 +8,6 @@ Muitas pessoas buscam informações sobre saúde feminina, direitos reprodutivos
 
 O LótuSUS reúne conteúdos temáticos em páginas HTML simples e conecta o tira-dúvidas a um backend em PHP, permitindo publicar a aplicação em hospedagem compartilhada tradicional sem abrir mão de uma separação básica de responsabilidades.
 
-## O que o projeto soluciona
-
-- Centraliza temas recorrentes em rotas diretas, evitando que o usuário precise garimpar orientações básicas em vários sites.
-- Protege a configuração da API do Gemini no servidor (`config-ia.php` e `perguntar.php`), em vez de embutir credenciais no código enviado ao navegador.
-- Mantém o front-end leve para abrir em redes móveis e em telas menores durante apresentações ou consultas do dia a dia.
-
 ## Funcionalidades
 
 - Página inicial (`index.html`): porta de entrada com identidade visual (`logo.png`) e acesso às áreas do projeto.
