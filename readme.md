@@ -1,20 +1,45 @@
-# LotuSUS 🪷
+# LótuSUS
 
-Aplicacao web voltada para apoio informacional em saude, com paginas em HTML e integracao de respostas via PHP. O projeto foi organizado para funcionar no computador e no celular, mantendo a configuracao de inteligencia artificial fora do front-end.
+Aplicação web voltada ao apoio informacional em saúde, com foco em educação, navegação direta e um canal de consulta apoiado por inteligência artificial. O projeto foi estruturado para funcionar no computador e no celular, mantendo a integração com a API do Gemini fora do front-end por meio de scripts PHP.
 
-## Visao geral
+## A ideia e o problema
 
-O LotuSUS reune conteudo educativo e ferramentas de consulta em paginas separadas, alem de um endpoint em PHP para responder perguntas por meio de API de IA. A separacao entre arquivos HTML e scripts PHP ajuda na manutencao e permite publicar o site em hospedagem compartilhada tradicional.
+Muitas pessoas buscam informações sobre saúde feminina, direitos reprodutivos, gestação, prevenção e ciclo menstrual em páginas fragmentadas, cheias de anúncios ou com linguagem difícil de acompanhar no celular. Ao mesmo tempo, projetos rápidos de hackathon costumam misturar lógica de IA diretamente no JavaScript do navegador, o que expõe chaves e dificulta a manutenção.
+
+O LótuSUS reúne conteúdos temáticos em páginas HTML simples e conecta o tira-dúvidas a um backend em PHP, permitindo publicar a aplicação em hospedagem compartilhada tradicional sem abrir mão de uma separação básica de responsabilidades.
+
+## O que o projeto soluciona
+
+- Centraliza temas recorrentes em rotas diretas, evitando que o usuário precise garimpar orientações básicas em vários sites.
+- Protege a configuração da API do Gemini no servidor (`config-ia.php` e `perguntar.php`), em vez de embutir credenciais no código enviado ao navegador.
+- Mantém o front-end leve para abrir em redes móveis e em telas menores durante apresentações ou consultas do dia a dia.
 
 ## Funcionalidades
 
-- Pagina inicial com acesso as areas do projeto (`index.html`).
-- Secoes tematicas dedicadas a direitos (`direitos.html`), gestacao (`gestacao.html`), menstruacao (`menstruacao.html`), prevencao (`prevencao.html`) e informacoes institucionais (`sobre.html`).
-- Integracao de perguntas e respostas via `perguntar.php`.
-- Configuracao centralizada de IA em `config-ia.php`.
-- Identidade visual com `logo.png`.
+- Página inicial (`index.html`): porta de entrada com identidade visual (`logo.png`) e acesso às áreas do projeto.
+- Direitos (`direitos.html`): seção informativa dedicada a direitos em saúde.
+- Gestação (`gestacao.html`): conteúdos e orientações voltados ao acompanhamento gestacional.
+- Menstruação (`menstruacao.html`): informações sobre ciclo menstrual e cuidados relacionados.
+- Prevenção (`prevencao.html`): conteúdos educativos sobre prevenção em saúde.
+- Sobre (`sobre.html`): contexto institucional e apresentação do projeto.
+- Consulta com IA (`perguntar.php` + `config-ia.php`): recebimento de perguntas no servidor, leitura da configuração da API do Gemini e devolução da resposta para a interface.
 
-## Estrutura do projeto
+## Tecnologias utilizadas
+
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![PHP](https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white)
+![Gemini API](https://img.shields.io/badge/Gemini%20API-8E75B2?style=flat-square&logo=googlegemini&logoColor=white)
+
+- HTML5: estrutura semântica das páginas temáticas e da navegação principal.
+- CSS3: estilização, layout responsivo e ajustes visuais (como cabeçalho e logotipo).
+- JavaScript: interatividade no navegador e comunicação assíncrona com o endpoint PHP.
+- PHP: processamento no servidor em `perguntar.php` e centralização de parâmetros em `config-ia.php`.
+- API do Gemini: geração de respostas textuais para o fluxo de tira-dúvidas a partir do backend.
+- Hospedagem cPanel / `public_html`: publicação tradicional em servidor web com suporte a PHP.
+
+## Estrutura de pastas
 
 ```text
 LOTUS/
@@ -27,47 +52,5 @@ LOTUS/
 ├── menstruacao.html
 ├── perguntar.php
 ├── prevencao.html
-├── readme.md
+├── README.md
 └── sobre.html
-```
-
-## Tecnologias utilizadas
-
-- HTML5
-- CSS e JavaScript (embutidos ou vinculados nas paginas HTML)
-- PHP
-- API de inteligencia artificial configurada no servidor
-- Hospedagem web com cPanel e diretorio `public_html`
-
-## Como executar localmente
-
-Como o projeto utiliza PHP para processar consultas, abrir o `index.html` diretamente no navegador nao executa o `perguntar.php` nem o `config-ia.php`.
-
-1. Clone ou baixe o repositorio para a pasta `LOTUS`.
-2. Configure um ambiente local com suporte a PHP (como XAMPP, Laragon ou servidor PHP integrado).
-3. Revise o `config-ia.php` e garanta que a chave de API esteja definida fora do controle de versao (ou via variaveis de ambiente).
-4. Acesse `index.html` pelo endereco local configurado no servidor.
-
-## Seguranca e configuracao
-
-- Nao publique chaves de API, tokens ou credenciais reais no repositorio.
-- Mantenha arquivos sensiveis ou regras locais ignorados no `.gitignore`.
-- Valide no servidor o formato de entrada e o retorno do `perguntar.php` antes de abrir o site ao publico.
-
-## Deploy e publicacao
-
-1. Envie os arquivos da pasta `LOTUSUS` para o diretorio `public_html` da hospedagem.
-2. Confirme que `config-ia.php` e `perguntar.php` estao acessiveis pelo PHP do servidor.
-3. Vincule o dominio principal na conta da hospedagem e aguarde a propagacao de DNS e o certificado SSL.
-4. Teste todas as rotas HTML e o envio de perguntas em aba anonima no computador e no celular.
-
-## Avisos importantes
-
-- As respostas geradas por IA tem carater informativo e nao substituem consulta, diagnostico ou acompanhamento medico.
-- Alteracoes de dominio e propagacao de DNS podem levar horas para responder de forma uniforme em redes moveis.
-
-## Autoria e contexto
-
-Projeto desenvolvido para apresentacao em hackathon.
-
-- Repositorio: https://github.com/sthefanygsa/LOTUSUS
