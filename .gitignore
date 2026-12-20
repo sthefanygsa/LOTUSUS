@@ -1,0 +1,9 @@
+# Segredos / configuração local
+config-ia.php
+.env
+.env.*
+
+# Arquivos do sistema e editores
+.DS_Store
+Thumbs.db
+*.log

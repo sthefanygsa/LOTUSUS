@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LótuSUS | Sobre</title>
+  <link rel="icon" type="logo/png" href="logo.png">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'dusty-rose': '#BB5D7D',
+            'dusty-rose-deep': '#984160',
+            'dusty-rose-dark': '#7A2948',
+            'sage-green': '#718D73',
+            'sage-green-deep': '#4A654D',
+            'sage-green-soft': '#DAF9DA',
+            'blush-pink': '#F4CBD8',
+            'blush-pink-soft': '#FFECEF',
+            'cream': '#FFF0CB',
+            'warm-off-white': '#FAF8F6',
+            'charcoal': '#2D292A',
+            'card-border': '#E8DFDC',
+            'pure-white': '#FFFFFF',
+            'muted-text': '#625D5E',
+            'light-primary': '#984160',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#F4CBD8',
+            'light-on-primary-container': '#5D1232',
+            'light-secondary': '#4A654D',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#DAF9DA',
+            'light-on-secondary-container': '#1D3621',
+            'light-surface': '#FAF8F6',
+            'light-surface-container': '#FFFFFF',
+            'light-surface-container-warm': '#FFF0CB',
+            'light-on-surface': '#2D292A',
+            'light-on-surface-variant': '#625D5E',
+            'light-outline': '#867277',
+            'light-outline-variant': '#E8DFDC',
+            'light-error': '#BA1A1A',
+            'light-on-error': '#FFFFFF'
+          },
+          borderRadius: {
+            'sm': '8px',
+            'DEFAULT': '12px',
+            'md': '16px',
+            'lg': '20px',
+            'xl': '24px',
+            'full': '9999px'
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '56px',
+            'page-margin': '24px'
+          },
+          fontFamily: {
+            'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'mono': ['"Spline Sans Mono"', 'monospace']
+          },
+          fontSize: {
+            'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.1px', fontWeight: '600' }],
+            'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+            'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+            'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }]
+          },
+          transitionDuration: {
+            'state-change': '150ms',
+            'surface-enter': '240ms'
+          },
+          transitionDelay: {
+            'state-change': '0ms',
+            'surface-enter': '0ms'
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)'
+          }
+        }
+      }
+    };
+    if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-light-surface">
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-6xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="index.html" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dusty-rose-deep rounded-sm shrink-0">
+          <img src="logo.png" alt="Logo Lótus" class="w-9 h-9 rounded-full object-cover shrink-0">
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-light-on-surface leading-none">LótuSUS</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navegação principal" class="hidden lg:flex items-center gap-gutter-xs bg-pure-white border border-light-outline-variant rounded-full p-1">
+          <a href="index.html" class="px-gutter-md py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-blush-pink-soft font-label text-label-md transition-colors duration-state-change">Início</a>
+          <a href="menstruacao.html" class="px-gutter-md py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-blush-pink-soft font-label text-label-md transition-colors duration-state-change">Menstruação</a>
+          <a href="prevencao.html" class="px-gutter-md py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-blush-pink-soft font-label text-label-md transition-colors duration-state-change">Prevenção</a>
+          <a href="gestacao.html" class="px-gutter-md py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-blush-pink-soft font-label text-label-md transition-colors duration-state-change">Gestação</a>
+          <a href="direitos.html" class="px-gutter-md py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-blush-pink-soft font-label text-label-md transition-colors duration-state-change">Direitos</a>
+          <a href="sobre.html" aria-current="page" class="px-gutter-md py-1.5 rounded-full bg-blush-pink text-dusty-rose-dark font-label text-label-md transition-colors duration-state-change">Sobre</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <button id="quick-exit-btn" type="button" title="Pressione ESC para sair rapidamente desta página" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm bg-light-secondary hover:bg-sage-green-deep text-pure-white px-gutter-md py-2 rounded-full transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-green-deep focus-visible:ring-offset-2">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">logout</span>
+            <span class="font-label text-label-md">Saída Rápida (ESC)</span>
+          </button>
+
+          <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Abrir menu de navegação" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-pure-white border border-light-outline-variant text-light-on-surface hover:bg-blush-pink-soft transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dusty-rose-deep">
+            <span id="mobile-menu-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-nav" hidden class="lg:hidden border-t border-light-outline-variant bg-light-surface">
+        <div class="max-w-6xl mx-auto px-page-margin py-gutter-md flex flex-col gap-gutter-sm">
+          <nav aria-label="Navegação principal mobile" class="flex flex-col gap-gutter-xs bg-pure-white border border-light-outline-variant rounded-md p-2">
+            <a href="index.html" class="px-gutter-md py-2 rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-blush-pink-soft font-label text-label-md transition-colors duration-state-change">Início</a>
+            <a href="menstruacao.html" class="px-gutter-md py-2 rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-blush-pink-soft font-label text-label-md transition-colors duration-state-change">Menstruação</a>
+            <a href="prevencao.html" class="px-gutter-md py-2 rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-blush-pink-soft font-label text-label-md transition-colors duration-state-change">Prevenção</a>
+            <a href="gestacao.html" class="px-gutter-md py-2 rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-blush-pink-soft font-label text-label-md transition-colors duration-state-change">Gestação</a>
+            <a href="direitos.html" class="px-gutter-md py-2 rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-blush-pink-soft font-label text-label-md transition-colors duration-state-change">Direitos</a>
+            <a href="sobre.html" aria-current="page" class="px-gutter-md py-2 rounded-full bg-blush-pink text-dusty-rose-dark font-label text-label-md transition-colors duration-state-change">Sobre</a>
+          </nav>
+
+          <button id="mobile-quick-exit-btn" type="button" class="sm:hidden inline-flex items-center justify-center gap-gutter-sm bg-light-secondary hover:bg-sage-green-deep text-pure-white px-gutter-md py-2.5 rounded-full transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-green-deep focus-visible:ring-offset-2">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">logout</span>
+            <span class="font-label text-label-md">Saída Rápida (ESC)</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="sobre-conteudo" class="flex-1 max-w-5xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-section">
+      <section class="max-w-3xl mx-auto pt-gutter-lg text-center flex flex-col items-center gap-gutter-md">
+        <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">Sobre o LótuSUS: florescer com informação</h1>
+        <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-2xl">
+          A flor de lótus simboliza o florescimento e o crescimento que nascem da clareza. Nosso nome representa adolescentes e jovens mulheres desabrochando com conhecimento confiável, autonomia e cuidado com o próprio corpo.
+        </p>
+      </section>
+
+      <section aria-labelledby="porque-existe-title" class="bg-light-surface-container-warm border border-light-outline-variant rounded-xl p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-pure-white text-dusty-rose-deep shrink-0">
+            <span class="material-symbols-outlined" aria-hidden="true">spa</span>
+          </span>
+          <h2 id="porque-existe-title" class="font-headline text-headline-md text-light-on-surface">Por que o LótuSUS existe?</h2>
+        </div>
+        <p class="font-body text-body-lg text-light-on-surface text-pretty max-w-4xl">
+          A desinformação e o tabu sobre menstruação e saúde sexual geram evasão escolar, diagnósticos tardios de doenças como endometriose e gravidez não planejada na adolescência — o que sobrecarrega o SUS com pré-natais de risco. Nosso site não incentiva; ele usa privacidade e linguagem jovem para levar o adolescente da dúvida até a prevenção segura na unidade básica de saúde.
+        </p>
+      </section>
+
+      <section aria-label="Pilares da plataforma LótuSUS" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+        <article class="h-full bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-blush-pink-soft text-dusty-rose-deep shrink-0">
+            <span class="material-symbols-outlined" aria-hidden="true">verified_user</span>
+          </span>
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-lg text-light-on-surface">Privacidade e acolhimento</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Linguagem jovem, sem julgamentos e com saída rápida (ESC) para que ninguém tenha medo de tirar dúvidas.
+            </p>
+          </div>
+        </article>
+
+        <article class="h-full bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-sage-green-soft/70 text-sage-green-deep shrink-0">
+            <span class="material-symbols-outlined" aria-hidden="true">health_and_safety</span>
+          </span>
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-lg text-light-on-surface">Do tabu à prevenção</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Combate a desinformação que atrasa diagnósticos e causa evasão escolar.
+            </p>
+          </div>
+        </article>
+
+        <article class="h-full bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-sage-green-soft/70 text-sage-green-deep shrink-0">
+            <span class="material-symbols-outlined" aria-hidden="true">local_hospital</span>
+          </span>
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-lg text-light-on-surface">Ponte para o SUS</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Orienta o adolescente a buscar atendimento gratuito, sigiloso e seguro na Unidade Básica de Saúde (UBS).
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <section aria-labelledby="closing-callout-title" class="bg-blush-pink border border-dusty-rose/30 rounded-xl p-gutter-lg md:p-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs max-w-2xl">
+          <h2 id="closing-callout-title" class="font-headline text-headline-md text-light-on-primary-container text-balance">Informação segura baseada nos protocolos do SUS</h2>
+          <p class="font-body text-body-md text-light-on-primary-container text-pretty">
+            Todo o conteúdo do LótuSUS segue diretrizes do Ministério da Saúde e garante seus direitos pelo ECA. Explore as ferramentas ou conheça o que a lei assegura para você.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+          <a href="index.html" class="inline-flex items-center justify-center gap-gutter-sm bg-light-primary hover:bg-dusty-rose-dark text-pure-white px-gutter-lg py-3 rounded-DEFAULT font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dusty-rose-deep">
+            <span>Voltar ao Início</span>
+          </a>
+          <a href="direitos.html" class="inline-flex items-center justify-center gap-gutter-sm bg-pure-white hover:bg-blush-pink-soft text-dusty-rose-dark px-gutter-lg py-3 rounded-DEFAULT font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dusty-rose-deep">
+            <span>Meus Direitos</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-light-outline-variant bg-light-surface mt-gutter-xl">
+      <div class="max-w-5xl mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-md">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md text-left">
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-label text-label-md text-light-on-surface">Ministério da Saúde / SUS</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Caderneta de Saúde da Adolescente, Protocolos Clínicos e Diretrizes Terapêuticas (PCDT) de ISTs, Caderneta da Gestante e Programa Dignidade Menstrual (gov.br/saude).
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-label text-label-md text-light-on-surface">Legislação Federal</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Estatuto da Criança e do Adolescente - ECA (Lei nº 8.069/1990 - direito ao atendimento sigiloso e autonomia), Lei da Licença Gestante Estudantil (Lei nº 6.202/1975) e Lei do Acompanhante no Parto (Lei nº 11.108/2005).
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-label text-label-md text-light-on-surface">Canais Oficiais</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Ouvidoria Geral do SUS (Disque 136) e aplicativo Meu SUS Digital.
+            </p>
+          </div>
+        </div>
+
+        <p class="border-t border-light-outline-variant pt-gutter-md font-body text-body-sm text-light-on-surface-variant text-center text-pretty">
+          Conteúdo educativo baseado em protocolos do Ministério da Saúde. Não substitui atendimento presencial ou consulta médica — procure sempre uma Unidade Básica de Saúde (UBS).
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+      const mobileNav = document.getElementById('mobile-nav');
+
+      mobileMenuBtn.addEventListener('click', function () {
+        const isOpen = !mobileNav.hidden;
+        mobileNav.hidden = isOpen;
+        mobileMenuBtn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+        mobileMenuIcon.textContent = isOpen ? 'menu' : 'close';
+      });
+
+      function triggerQuickExit() {
+        window.location.replace('https://www.google.com');
+      }
+
+      document.getElementById('quick-exit-btn').addEventListener('click', triggerQuickExit);
+      document.getElementById('mobile-quick-exit-btn').addEventListener('click', triggerQuickExit);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          triggerQuickExit();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
