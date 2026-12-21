@@ -1,13 +1,13 @@
 # LótuSUS
 
 ![Versão](https://img.shields.io/badge/versão-1.0.0-d86c8c?style=flat-square)
-![Status](https://img.shields.io/badge/status-em%20produção-2ea44f?style=flat-square)
+![Status](https://img.shields.io/badge/status-pronto-2ea44f?style=flat-square)
 ![Deploy Frontend](https://img.shields.io/badge/HostGator-2D68C4?style=flat-square&logo=hostgator&logoColor=white)
 ![Deploy API](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
 
 > **Florescer com informação.** Plataforma web educativa e anônima de apoio em saúde sexual, reprodutiva e direitos da adolescência, baseada nos protocolos do Ministério da Saúde / SUS e do ECA.
 
-🔗 **Acesse o projeto em produção:** [https://lotusus.com.br](https://lotusus.com.br)  
+🔗 **Acesse o projeto:** [https://lotusus.com.br](https://lotusus.com.br)  
 ⚙️ **Repositório da API (serverless):** [sthefanygsa/LOTUSUS-API](https://github.com/sthefanygsa/LOTUSUS-API)
 
 ---
@@ -16,11 +16,11 @@
 
 A flor de lótus simboliza o florescimento e o crescimento que nascem da clareza. O **LótuSUS** representa adolescentes e jovens mulheres desabrochando com conhecimento confiável, autonomia e cuidado com o próprio corpo.
 
-### O problema e o que o LótuSUS soluciona
+### O problema e o que soluciona
 
-A desinformação e o tabu sobre menstruação e saúde sexual geram evasão escolar, diagnósticos tardios de doenças como endometriose e gravidez não planejada na adolescência — o que sobrecarrega o SUS com pré-natais de risco.
+A desinformação e o tabu sobre menstruação e saúde sexual geram evasão escolar, diagnósticos tardios de doenças como endometriose e gravidez não planejada na adolescência, o que sobrecarrega o SUS com pré-natais de risco.
 
-Nosso site não incentiva; ele usa **privacidade** e **linguagem jovem** para levar o adolescente da dúvida até a prevenção segura na Unidade Básica de Saúde (UBS).
+Nosso site não incentiva! Ele usa **privacidade** e **linguagem jovem** para levar o adolescente da dúvida até a prevenção segura na Unidade Básica de Saúde (UBS).
 
 ### Pilares do LótuSUS
 
@@ -101,7 +101,7 @@ LOTUS/
 ### 1. Clonar o repositório
 ```bash
 git clone https://github.com/sthefanygsa/LOTUS.git
-cd LOTUS
+cd LOTUSUS
 ```
 
 ### 2. Abrir o front-end
@@ -113,7 +113,3 @@ npx serve .
 > **Observação sobre a IA em ambiente local:** por segurança, o CORS da API na Vercel permite apenas requisições vindas de `https://lotusus.com.br` e `https://www.lotusus.com.br`. Ao rodar localmente, as páginas e as perguntas rápidas funcionarão normalmente; para testar o envio livre à IA em `localhost`, adicione sua origem local na lista `ALLOWED_ORIGINS` do repositório [`LOTUSUS-API`](https://github.com/sthefanygsa/LOTUSUS-API) ou configure suas próprias variáveis de ambiente (`GEMINI_API_KEY` e `GEMINI_MODEL`).
 
 ---
-
-## Versão
-
-- **v1.0.0** — Lançamento inicial com páginas temáticas baseadas no SUS/ECA, botão de saída rápida (ESC), front-end publicado na HostGator e integração com Gemini API via função serverless na Vercel.
