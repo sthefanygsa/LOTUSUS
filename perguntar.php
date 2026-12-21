@@ -1,5 +1,12 @@
 <?php
+declare(strict_types=1);
+
 header('Content-Type: application/json; charset=utf-8');
+
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    http_response_code(204);
+    exit;
+}
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
@@ -8,8 +15,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 $raw = file_get_contents('php://input');
-$body = json_decode($raw, true);
-$pergunta = isset($body['pergunta']) ? trim((string) $body['pergunta']) : '';
+$body = is_string($raw) && $raw !== '' ? json_decode($raw, true) : null;
+$pergunta = is_array($body) && isset($body['pergunta']) ? trim((string) $body['pergunta']) : '';
 
 if ($pergunta === '') {
     http_response_code(400);
@@ -18,9 +25,13 @@ if ($pergunta === '') {
 }
 
 $configPath = dirname(__DIR__) . '/config-ia.php';
-$config = file_exists($configPath) ? require $configPath : [];
-$apiKey = getenv('GEMINI_API_KEY') ?: ($config['GEMINI_API_KEY'] ?? '');
-$model = getenv('GEMINI_MODEL') ?: ($config['GEMINI_MODEL'] ?? 'gemini-2.5-flash');
+$config = (is_file($configPath) && is_readable($configPath)) ? require $configPath : [];
+if (!is_array($config)) {
+    $config = [];
+}
+
+$apiKey = trim((string) (getenv('GEMINI_API_KEY') ?: ($config['GEMINI_API_KEY'] ?? '')));
+$model = trim((string) (getenv('GEMINI_MODEL') ?: ($config['GEMINI_MODEL'] ?? 'gemini-2.5-flash')));
 
 if ($apiKey === '') {
     http_response_code(500);
@@ -57,37 +68,81 @@ $payload = [
     ],
 ];
 
-$url = 'https://generativelanguage.googleapis.com/v1beta/models/' . rawurlencode($model) . ':generateContent';
+$jsonPayload = json_encode($payload, JSON_UNESCAPED_UNICODE);
+if ($jsonPayload === false) {
+    http_response_code(500);
+    echo json_encode(['error' => 'Falha ao serializar a requisição.'], JSON_UNESCAPED_UNICODE);
+    exit;
+}
 
-$ch = curl_init($url);
-curl_setopt_array($ch, [
-    CURLOPT_POST => true,
-    CURLOPT_HTTPHEADER => [
+$baseUrl = 'https://generativelanguage.googleapis.com/v1beta/models/' . rawurlencode($model) . ':generateContent';
+
+$execGemini = static function (string $url, array $headers, string $bodyJson): array {
+    $ch = curl_init($url);
+    curl_setopt_array($ch, [
+        CURLOPT_POST => true,
+        CURLOPT_HTTPHEADER => $headers,
+        CURLOPT_POSTFIELDS => $bodyJson,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_CONNECTTIMEOUT => 8,
+        CURLOPT_TIMEOUT => 20,
+        CURLOPT_SSL_VERIFYPEER => true,
+        CURLOPT_SSL_VERIFYHOST => 2,
+        CURLOPT_IPRESOLVE => CURL_IPRESOLVE_V4,
+    ]);
+
+    $response = curl_exec($ch);
+    $httpCode = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    $curlErr = curl_error($ch);
+    $curlErrno = curl_errno($ch);
+    curl_close($ch);
+
+    return [$response, $httpCode, $curlErr, $curlErrno];
+};
+
+[$response, $httpCode, $curlErr, $curlErrno] = $execGemini(
+    $baseUrl,
+    [
         'Content-Type: application/json',
+        'Expect:',
         'x-goog-api-key: ' . $apiKey,
     ],
-    CURLOPT_POSTFIELDS => json_encode($payload, JSON_UNESCAPED_UNICODE),
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_TIMEOUT => 30,
-]);
+    $jsonPayload
+);
 
-$response = curl_exec($ch);
-$httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-$curlErr = curl_error($ch);
-curl_close($ch);
+// Fallback caso algum proxy/WAF remova header customizado ou bloqueie o POST inicial
+if ($response === false || $httpCode === 502 || $httpCode === 403) {
+    $fallbackUrl = $baseUrl . '?key=' . rawurlencode($apiKey);
+    [$fbResponse, $fbCode, $fbErr, $fbErrno] = $execGemini(
+        $fallbackUrl,
+        [
+            'Content-Type: application/json',
+            'Expect:',
+        ],
+        $jsonPayload
+    );
 
-if ($response === false || $httpCode >= 400) {
+    if ($fbResponse !== false && $fbCode > 0) {
+        $response = $fbResponse;
+        $httpCode = $fbCode;
+        $curlErr = $fbErr;
+        $curlErrno = $fbErrno;
+    }
+}
+
+if ($response === false || $httpCode >= 400 || $httpCode === 0) {
     http_response_code(502);
     $decodedErr = json_decode((string) $response, true);
     echo json_encode([
         'error' => 'Erro ao consultar a IA.',
         'status' => $httpCode,
-        'detail' => $curlErr ?: ($decodedErr['error']['message'] ?? $response),
+        'curl_errno' => $curlErrno,
+        'detail' => $curlErr ?: (is_array($decodedErr) ? ($decodedErr['error']['message'] ?? $response) : $response),
     ], JSON_UNESCAPED_UNICODE);
     exit;
 }
 
-$data = json_decode($response, true);
+$data = json_decode((string) $response, true);
 $parts = $data['candidates'][0]['content']['parts'] ?? [];
 $resposta = '';
 
@@ -105,7 +160,6 @@ if ($resposta === '') {
     http_response_code(502);
     echo json_encode([
         'error' => 'Resposta vazia ou em formato inesperado.',
-        'raw_response' => $data,
     ], JSON_UNESCAPED_UNICODE);
     exit;
 }
