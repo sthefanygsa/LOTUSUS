@@ -1,4 +1,4 @@
-# LótuSUS
+# LótuSUS 🪷
 
 ![Versão](https://img.shields.io/badge/versão-1.0.0-d86c8c?style=flat-square)
 ![Status](https://img.shields.io/badge/status-pronto-2ea44f?style=flat-square)
